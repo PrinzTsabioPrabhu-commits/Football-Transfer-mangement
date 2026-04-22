@@ -2,7 +2,6 @@ import { Form, Head } from '@inertiajs/react';
 import { ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
-import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TwoFactorRecoveryCodes from '@/components/two-factor-recovery-codes';
@@ -53,118 +52,151 @@ export default function Security({
         <>
             <Head title="Security settings" />
 
-            <h1 className="sr-only">Security settings</h1>
-
             <div className="space-y-6">
-                <Heading
-                    variant="small"
-                    title="Update password"
-                    description="Ensure your account is using a long, random password to stay secure"
-                />
+                <section className="app-panel p-6 sm:p-8">
+                    <p className="text-xs font-semibold tracking-[0.35em] text-sky-600 uppercase">
+                        Security settings
+                    </p>
+                    <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950">
+                        Keamanan akun kini tampil lebih tegas dan lebih mudah
+                        dipahami.
+                    </h2>
+                    <p className="mt-3 max-w-2xl text-sm leading-8 text-slate-600">
+                        Password dan two-factor authentication sekarang
+                        dibungkus dalam panel yang lebih modern agar terasa
+                        lebih penting dan lebih terarah.
+                    </p>
+                </section>
 
-                <Form
-                    {...SecurityController.update.form()}
-                    options={{
-                        preserveScroll: true,
-                    }}
-                    resetOnError={[
-                        'password',
-                        'password_confirmation',
-                        'current_password',
-                    ]}
-                    resetOnSuccess
-                    onError={(errors) => {
-                        if (errors.password) {
-                            passwordInput.current?.focus();
-                        }
+                <section className="app-panel p-6 sm:p-8">
+                    <div className="mb-6">
+                        <h3 className="text-xl font-bold text-slate-950">
+                            Update password
+                        </h3>
+                        <p className="mt-2 text-sm leading-7 text-slate-600">
+                            Pastikan akun Anda memakai password yang panjang dan
+                            kuat.
+                        </p>
+                    </div>
 
-                        if (errors.current_password) {
-                            currentPasswordInput.current?.focus();
-                        }
-                    }}
-                    className="space-y-6"
-                >
-                    {({ errors, processing }) => (
-                        <>
-                            <div className="grid gap-2">
-                                <Label htmlFor="current_password">
-                                    Current password
-                                </Label>
+                    <Form
+                        {...SecurityController.update.form()}
+                        options={{
+                            preserveScroll: true,
+                        }}
+                        resetOnError={[
+                            'password',
+                            'password_confirmation',
+                            'current_password',
+                        ]}
+                        resetOnSuccess
+                        onError={(formErrors) => {
+                            if (formErrors.password) {
+                                passwordInput.current?.focus();
+                            }
 
-                                <PasswordInput
-                                    id="current_password"
-                                    ref={currentPasswordInput}
-                                    name="current_password"
-                                    className="mt-1 block w-full"
-                                    autoComplete="current-password"
-                                    placeholder="Current password"
-                                />
+                            if (formErrors.current_password) {
+                                currentPasswordInput.current?.focus();
+                            }
+                        }}
+                        className="space-y-6"
+                    >
+                        {({ errors: formErrors, processing }) => (
+                            <>
+                                <div className="grid gap-6 md:grid-cols-3">
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="current_password">
+                                            Password sekarang
+                                        </Label>
 
-                                <InputError message={errors.current_password} />
-                            </div>
+                                        <PasswordInput
+                                            id="current_password"
+                                            ref={currentPasswordInput}
+                                            name="current_password"
+                                            className="mt-1 block w-full"
+                                            autoComplete="current-password"
+                                            placeholder="Password sekarang"
+                                        />
 
-                            <div className="grid gap-2">
-                                <Label htmlFor="password">New password</Label>
+                                        <InputError
+                                            message={
+                                                formErrors.current_password
+                                            }
+                                        />
+                                    </div>
 
-                                <PasswordInput
-                                    id="password"
-                                    ref={passwordInput}
-                                    name="password"
-                                    className="mt-1 block w-full"
-                                    autoComplete="new-password"
-                                    placeholder="New password"
-                                />
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="password">
+                                            Password baru
+                                        </Label>
 
-                                <InputError message={errors.password} />
-                            </div>
+                                        <PasswordInput
+                                            id="password"
+                                            ref={passwordInput}
+                                            name="password"
+                                            className="mt-1 block w-full"
+                                            autoComplete="new-password"
+                                            placeholder="Password baru"
+                                        />
 
-                            <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">
-                                    Confirm password
-                                </Label>
+                                        <InputError
+                                            message={formErrors.password}
+                                        />
+                                    </div>
 
-                                <PasswordInput
-                                    id="password_confirmation"
-                                    name="password_confirmation"
-                                    className="mt-1 block w-full"
-                                    autoComplete="new-password"
-                                    placeholder="Confirm password"
-                                />
+                                    <div className="grid gap-2">
+                                        <Label htmlFor="password_confirmation">
+                                            Konfirmasi password
+                                        </Label>
 
-                                <InputError
-                                    message={errors.password_confirmation}
-                                />
-                            </div>
+                                        <PasswordInput
+                                            id="password_confirmation"
+                                            name="password_confirmation"
+                                            className="mt-1 block w-full"
+                                            autoComplete="new-password"
+                                            placeholder="Konfirmasi password"
+                                        />
 
-                            <div className="flex items-center gap-4">
-                                <Button
-                                    disabled={processing}
-                                    data-test="update-password-button"
-                                >
-                                    Save password
-                                </Button>
-                            </div>
-                        </>
-                    )}
-                </Form>
-            </div>
+                                        <InputError
+                                            message={
+                                                formErrors.password_confirmation
+                                            }
+                                        />
+                                    </div>
+                                </div>
 
-            {canManageTwoFactor && (
-                <div className="space-y-6">
-                    <Heading
-                        variant="small"
-                        title="Two-factor authentication"
-                        description="Manage your two-factor authentication settings"
-                    />
-                    {twoFactorEnabled ? (
-                        <div className="flex flex-col items-start justify-start space-y-4">
-                            <p className="text-sm text-muted-foreground">
-                                You will be prompted for a secure, random pin
-                                during login, which you can retrieve from the
-                                TOTP-supported application on your phone.
+                                <div className="flex items-center gap-4">
+                                    <Button
+                                        disabled={processing}
+                                        data-test="update-password-button"
+                                    >
+                                        Simpan password
+                                    </Button>
+                                </div>
+                            </>
+                        )}
+                    </Form>
+                </section>
+
+                {canManageTwoFactor && (
+                    <section className="app-panel p-6 sm:p-8">
+                        <div className="mb-6">
+                            <h3 className="text-xl font-bold text-slate-950">
+                                Two-factor authentication
+                            </h3>
+                            <p className="mt-2 text-sm leading-7 text-slate-600">
+                                Tambahkan lapisan keamanan ekstra ke akun Anda.
                             </p>
+                        </div>
 
-                            <div className="relative inline">
+                        {twoFactorEnabled ? (
+                            <div className="flex flex-col items-start gap-4">
+                                <p className="text-sm leading-7 text-slate-600">
+                                    Akun Anda sudah memakai verifikasi dua
+                                    langkah. Gunakan recovery codes dan kontrol
+                                    di bawah untuk mengelolanya.
+                                </p>
+
                                 <Form {...disable.form()}>
                                     {({ processing }) => (
                                         <Button
@@ -176,24 +208,21 @@ export default function Security({
                                         </Button>
                                     )}
                                 </Form>
+
+                                <TwoFactorRecoveryCodes
+                                    recoveryCodesList={recoveryCodesList}
+                                    fetchRecoveryCodes={fetchRecoveryCodes}
+                                    errors={errors}
+                                />
                             </div>
+                        ) : (
+                            <div className="flex flex-col items-start gap-4">
+                                <p className="text-sm leading-7 text-slate-600">
+                                    Saat diaktifkan, Anda akan diminta
+                                    memasukkan kode aman saat login dari
+                                    aplikasi authenticator.
+                                </p>
 
-                            <TwoFactorRecoveryCodes
-                                recoveryCodesList={recoveryCodesList}
-                                fetchRecoveryCodes={fetchRecoveryCodes}
-                                errors={errors}
-                            />
-                        </div>
-                    ) : (
-                        <div className="flex flex-col items-start justify-start space-y-4">
-                            <p className="text-sm text-muted-foreground">
-                                When you enable two-factor authentication, you
-                                will be prompted for a secure pin during login.
-                                This pin can be retrieved from a TOTP-supported
-                                application on your phone.
-                            </p>
-
-                            <div>
                                 {hasSetupData ? (
                                     <Button
                                         onClick={() => setShowSetupModal(true)}
@@ -219,22 +248,22 @@ export default function Security({
                                     </Form>
                                 )}
                             </div>
-                        </div>
-                    )}
+                        )}
 
-                    <TwoFactorSetupModal
-                        isOpen={showSetupModal}
-                        onClose={() => setShowSetupModal(false)}
-                        requiresConfirmation={requiresConfirmation}
-                        twoFactorEnabled={twoFactorEnabled}
-                        qrCodeSvg={qrCodeSvg}
-                        manualSetupKey={manualSetupKey}
-                        clearSetupData={clearSetupData}
-                        fetchSetupData={fetchSetupData}
-                        errors={errors}
-                    />
-                </div>
-            )}
+                        <TwoFactorSetupModal
+                            isOpen={showSetupModal}
+                            onClose={() => setShowSetupModal(false)}
+                            requiresConfirmation={requiresConfirmation}
+                            twoFactorEnabled={twoFactorEnabled}
+                            qrCodeSvg={qrCodeSvg}
+                            manualSetupKey={manualSetupKey}
+                            clearSetupData={clearSetupData}
+                            fetchSetupData={fetchSetupData}
+                            errors={errors}
+                        />
+                    </section>
+                )}
+            </div>
         </>
     );
 }
